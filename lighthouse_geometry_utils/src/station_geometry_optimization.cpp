@@ -89,7 +89,7 @@ StationPoseEstimates StationGeometryOptimization::solve()
   ceres::Problem problem;
 
   // Create parameterization for SE3 optimization (Ceres will take ownership)
-  ceres::LocalParameterization * se3_parameterization =
+  SE3Parameterization * se3_parameterization =
     createSE3Parameterization();
 
   // Step 1: Add all parameter blocks with SE3 parameterization

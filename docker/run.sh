@@ -21,10 +21,10 @@ set -o errexit
 cd "$(dirname "$(readlink -f "$0")")"
 
 [[ ! -z "${WITHIN_DEV}" ]] && echo "Already in the development environment!" && exit 1
-HELP="Usage: $(basename $0) [-b|--build] [-- <command>]"
+HELP="Usage: $(basename "$0") [-b|--build] [--ros-distro <distro>] [-- <command>]"
 
 set +o errexit
-VALID_ARGS=$(OPTERR=1 getopt -o bh --long build,help -- "$@")
+VALID_ARGS=$(OPTERR=1 getopt -o bh --long build,help,ros-distro: -- "$@")
 RET_CODE=$?
 set -o errexit
 
@@ -38,6 +38,7 @@ if [[ $RET_CODE -ne 0 ]]; then
 fi
 
 BUILD=false
+ROS_DISTRO=jazzy
 DOCKER_CMD=()
 
 eval set -- "$VALID_ARGS"
@@ -50,6 +51,10 @@ while [[ "$1" != "" ]]; do
     -h | --help)
         echo $HELP
         exit 0
+        ;;
+    --ros-distro)
+        ROS_DISTRO=$2
+        shift 2
         ;;
     --) # start of positional arguments
         shift
@@ -64,6 +69,12 @@ while [[ "$1" != "" ]]; do
         ;;
     esac
 done
+
+if [[ ! "$ROS_DISTRO" =~ ^[a-z][a-z0-9_]*$ ]]; then
+    >&2 echo "Invalid ROS distribution: $ROS_DISTRO"
+    exit 1
+fi
+export ROS_DISTRO
 
 # Note: The `--build` flag was added to docker compose run after
 # https://github.com/docker/compose/releases/tag/v2.13.0.

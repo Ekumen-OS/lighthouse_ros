@@ -36,8 +36,8 @@ AutoCovDiagonal extractAutoCovDiagonal(const double * cov_matrix)
 {
   // The local parameterization maps 7 parameters to 6 DOF.
   // GetCovarianceBlockInTangentSpace returns a 6x6 matrix.
-  // The ProductParameterization is (EigenQuaternionParameterization,
-  // IdentityParameterization(3)), so the tangent space order is:
+  // The product uses an Eigen quaternion and a 3D translation, so the tangent
+  // space order is:
   // [0-2] rotation (body-frame perturbation axes), [3-5] translation (x, y, z).
   AutoCovDiagonal auto_cov;
   auto_cov.roll = cov_matrix[0 * 6 + 0];

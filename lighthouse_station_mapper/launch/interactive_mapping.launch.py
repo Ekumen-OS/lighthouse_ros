@@ -24,9 +24,9 @@ def generate_launch_description():
         PythonLaunchDescriptionSource(
             PathJoinSubstitution(
                 [
-                    FindPackageShare("lighthouse_station_mapper"),
-                    "launch",
-                    "only_driver.launch.py",
+                    FindPackageShare('lighthouse_station_mapper'),
+                    'launch',
+                    'only_driver.launch.py',
                 ]
             )
         ),
@@ -36,9 +36,9 @@ def generate_launch_description():
         PythonLaunchDescriptionSource(
             PathJoinSubstitution(
                 [
-                    FindPackageShare("lighthouse_station_mapper"),
-                    "launch",
-                    "only_mapper.launch.py",
+                    FindPackageShare('lighthouse_station_mapper'),
+                    'launch',
+                    'only_mapper.launch.py',
                 ]
             )
         ),

@@ -76,8 +76,7 @@ StationPosePnPSolver::solve(
     0, -1, 0;                                 // Z_ours from -Y_opencv
 
   const auto build_station_in_deck =
-    [&body_orientation_from_optical](const cv::Mat & rvec_in,
-      const cv::Mat & tvec_in) {
+    [&body_orientation_from_optical](const cv::Mat & rvec_in, const cv::Mat & tvec_in) {
       cv::Mat opencv_R;
       cv::Rodrigues(rvec_in, opencv_R);
 

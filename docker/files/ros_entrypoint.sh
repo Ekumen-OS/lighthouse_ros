@@ -24,6 +24,7 @@ if [ ! -h "$HOME/.bash_history" ]; then
     ln -s "$USER_WS/persistence/$(id -u)/.bash_history" "$HOME/.bash_history"
 fi
 
-. /opt/ros/humble/setup.bash
+# shellcheck disable=SC1090
+. "/opt/ros/$ROS_DISTRO/setup.bash"
 
 exec "$@"

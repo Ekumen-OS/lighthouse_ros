@@ -28,9 +28,15 @@
 namespace lighthouse_geometry_utils
 {
 
+#if CERES_VERSION_MAJOR > 2 || (CERES_VERSION_MAJOR == 2 && CERES_VERSION_MINOR >= 1)
+using SE3Parameterization = ceres::Manifold;
+#else
+using SE3Parameterization = ceres::LocalParameterization;
+#endif
+
 /// @brief Create a local parameterization for SE3 optimization
 /// SE3 has 7 parameters (quaternion + translation) but 6 degrees of freedom
-ceres::LocalParameterization * createSE3Parameterization();
+SE3Parameterization * createSE3Parameterization();
 
 /// Ceres cost functor for measuring bearing vector errors between observed and
 /// estimated sensor positions.

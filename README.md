@@ -45,11 +45,22 @@ ls /dev/tty* | grep -E "(USB|ACM)"
 
 ### 3. Build the Docker Container
 
-Build and run the development docker container:
+Build and run the ROS 2 Jazzy development docker container:
 
 ```bash
 ./docker/run.sh --build
 ```
+
+To build and run with another ROS distribution, select it explicitly:
+
+```bash
+./docker/run.sh --build --ros-distro humble
+```
+
+For ROS 2 Lyrical, use `--ros-distro lyrical` instead.
+
+Images and persistent build workspaces are kept separate for each distribution.
+Use the same `--ros-distro` option on subsequent runs.
 
 ### 4. Build the ROS 2 Workspace
 
@@ -59,6 +70,16 @@ Once inside the docker container, build the workspace:
 colcon build --symlink-install
 . install/setup.bash
 ```
+
+Run the tests and check their results with:
+
+```bash
+colcon test
+colcon test-result --all
+```
+
+CI builds and tests the workspace on Humble, Jazzy, and Lyrical. Packages under
+`experimental/` are excluded from Colcon builds and tests.
 
 ### 5. Run Interactive Station Mapping
 

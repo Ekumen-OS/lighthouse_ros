@@ -34,8 +34,8 @@ createDataFrame(
   std::vector<std::uint8_t> frame(12, 0x00);
 
   // Helper to write a field at a specific bit position
-  auto writeField = [&frame](std::uint32_t value, std::size_t start_bit,
-      std::size_t bit_width) {
+  auto writeField =
+    [&frame](std::uint32_t value, std::size_t start_bit, std::size_t bit_width) {
       for (auto i = 0u; i < bit_width; ++i) {
         const auto current_bit = start_bit + i;
         const auto byte_index = current_bit / 8;

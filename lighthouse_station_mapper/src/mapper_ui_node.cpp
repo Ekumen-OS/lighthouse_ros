@@ -409,7 +409,8 @@ void MapperUiNode::on_update_map_node_button_callback()
   }
 
   // Call service asynchronously and store the future
-  pending_set_station_poses_future_ = set_station_poses_client_->async_send_request(request);
+  pending_set_station_poses_future_ =
+    set_station_poses_client_->async_send_request(request).future.share();
   renderer_->set_message("[...] Sending station poses to localization node...");
 }
 

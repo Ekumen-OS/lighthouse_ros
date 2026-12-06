@@ -16,55 +16,55 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, RegisterEventHandler, Shutdown
 from launch.conditions import IfCondition
 from launch.event_handlers import OnProcessExit
-from launch_ros.actions import Node
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
     use_rviz_arg, use_rviz_conf = (
         DeclareLaunchArgument(
-            "rviz",
-            default_value="true",
-            description="Whether to launch RViz2 for visualization",
+            'rviz',
+            default_value='true',
+            description='Whether to launch RViz2 for visualization',
         ),
-        LaunchConfiguration("rviz"),
+        LaunchConfiguration('rviz'),
     )
 
     rviz_config = PathJoinSubstitution(
-        [FindPackageShare("lighthouse_station_mapper"), "rviz", "config.rviz"]
+        [FindPackageShare('lighthouse_station_mapper'), 'rviz', 'config.rviz']
     )
 
     rviz_node = Node(
-        package="rviz2",
-        executable="rviz2",
-        output="screen",
-        arguments=["-d", rviz_config],
+        package='rviz2',
+        executable='rviz2',
+        output='screen',
+        arguments=['-d', rviz_config],
         condition=IfCondition(use_rviz_conf),
     )
 
     mapper_node = Node(
-        package="lighthouse_station_mapper",
-        namespace="",
-        output="screen",
-        executable="mapper_ui",
-        arguments=["--ros-args", "--log-level", "INFO"],
+        package='lighthouse_station_mapper',
+        namespace='',
+        output='screen',
+        executable='mapper_ui',
+        arguments=['--ros-args', '--log-level', 'INFO'],
         prefix="xterm -geometry 160x50 -fa 'Monospace' -fs 12 -e",
     )
 
     localization_node = Node(
-        package="lighthouse_localization",
-        namespace="",
-        output="screen",
-        executable="lighthouse_localization",
-        arguments=["--ros-args", "--log-level", "INFO"],
+        package='lighthouse_localization',
+        namespace='',
+        output='screen',
+        executable='lighthouse_localization',
+        arguments=['--ros-args', '--log-level', 'INFO'],
     )
 
     # Shutdown launch when mapper node exits
     shutdown_on_mapper_exit = RegisterEventHandler(
         OnProcessExit(
             target_action=mapper_node,
-            on_exit=[Shutdown(reason="Mapper node exited")],
+            on_exit=[Shutdown(reason='Mapper node exited')],
         )
     )
 

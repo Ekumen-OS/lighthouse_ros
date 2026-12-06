@@ -41,13 +41,13 @@ target_include_directories(lighthouse_deck_driver_component PUBLIC
   $<INSTALL_INTERFACE:include>
 )
 
-ament_target_dependencies(lighthouse_deck_driver_component
-  rclcpp
-  rclcpp_components
-  std_msgs
-  lighthouse_deck_msgs
-  lighthouse_protocol_decoder
-  lighthouse_deck_utils
+target_link_libraries(lighthouse_deck_driver_component PUBLIC
+  rclcpp::rclcpp
+  rclcpp_components::component
+  std_msgs::std_msgs__rosidl_typesupport_cpp
+  lighthouse_deck_msgs::lighthouse_deck_msgs__rosidl_typesupport_cpp
+  lighthouse_protocol_decoder::lighthouse_protocol_decoder
+  lighthouse_deck_utils::lighthouse_deck_utils
 )
 
 # Register the component

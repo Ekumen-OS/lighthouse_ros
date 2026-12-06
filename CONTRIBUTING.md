@@ -134,10 +134,16 @@ This projects adopts a [feature branch workflow](https://about.gitlab.com/topics
 <!-- omit in toc -->
 ### Commit messages
 
-Commit messages should adhere to the following good practices:
+Use [Conventional Commits](https://www.conventionalcommits.org/) for commit
+subjects, for example `fix: Handle malformed frames`. Use one of the project
+types: `feat`, `fix`, `docs`, `test`, `ci`, `refactor`, `perf`, `chore`, or
+`revert`. Pull request titles must follow the same format; CI checks the title,
+not individual commit messages.
+
+Commit messages should also adhere to the following good practices:
 
 - Limit the subject line to 50 characters.
-- Capitalize the subject line.
+- Capitalize the description after the type.
 - Do not end the subject line with a period.
 - Use the imperative mood in the subject line.
 - Wrap the body at 72 characters.
