@@ -17,8 +17,10 @@
 #include <Eigen/Geometry>
 
 #include <cmath>
+#include <memory>
 #include <random>
 
+#include "lighthouse_geometry_utils/ceres_helpers.hpp"
 #include "lighthouse_geometry_utils/deck_pose_optimization.hpp"
 #include "lighthouse_geometry_utils/utils.hpp"
 #include "test_helpers.hpp"
@@ -33,6 +35,21 @@ using test::compute_translation_error;
 using test::create_upright_station_pose;
 
 constexpr double deg2rad(double degrees) {return degrees * M_PI / 180.0;}
+
+TEST(DeckPoseParameterizationTest, AppliesRotationAndTranslationInExpectedOrder) {
+  const Eigen::Quaterniond rotation(Eigen::AngleAxisd(0.7, Eigen::Vector3d::UnitX()));
+  const Sophus::SE3d pose{Sophus::SO3d(rotation), Eigen::Vector3d(1.0, 2.0, 3.0)};
+  const double delta[] = {0.0, 0.1, 0.0, 0.4, -0.5, 0.6};
+  double result[7];
+  const std::unique_ptr<SE3Parameterization> parameterization(createSE3Parameterization());
+
+  ASSERT_TRUE(parameterization->Plus(pose.data(), delta, result));
+  const Eigen::Map<const Sophus::SE3d> updated(result);
+  const Eigen::Quaterniond expected_rotation =
+    Eigen::Quaterniond(Eigen::AngleAxisd(0.2, Eigen::Vector3d::UnitY())) * rotation;
+  EXPECT_NEAR(updated.unit_quaternion().angularDistance(expected_rotation), 0.0, 1e-12);
+  EXPECT_TRUE(updated.translation().isApprox(Eigen::Vector3d(1.4, 1.5, 3.6), 1e-12));
+}
 
 struct DeckPoseScenario
 {
@@ -253,14 +270,12 @@ TEST(DeckPoseOptimizationErrorTest, HandlesPartiallyUnknownStationIds) {
 
   DeckPoseOptimization optimizer(station_poses, station_ids);
 
-  std::mt19937 rng(42);
   const Sophus::SE3d deck_pose(Sophus::SO3d{}, Eigen::Vector3d(0.0, 0.0, 0.0));
   const Sophus::SE3d station_in_deck = deck_pose.inverse() * station_pose;
 
   // Create one valid sample (station ID 0) and one invalid (station ID 999)
   const auto [elevations0, azimuths0] =
-    compute_expected_measurements_with_noise(
-    station_in_deck, 0.0, 0.0, 0.0, 0.0, rng);
+    test::compute_expected_measurements(station_in_deck);
 
   DeckPoseOptimization::Sample valid_sample;
   valid_sample.elevations = elevations0;

@@ -17,14 +17,19 @@ env:
   ROS_DOMAIN_ID: 88
 jobs:
   ci-tests:
+    name: Build and test (${{ matrix.ros_distro }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ros_distro: [humble, jazzy, lyrical]
 
     steps:
     - name: Checkout repository
       uses: actions/checkout@v7
 
     - name: Pre-build of the docker image
-      run: ./docker/run.sh --build -- true
+      run: ./docker/run.sh --build --ros-distro ${{ matrix.ros_distro }} -- true
 
     - name: Run unit tests
-      run: ./docker/run.sh --build -- bash -c 'rm -rf build/* install/* && colcon build && colcon test && colcon test-result --all'
+      run: ./docker/run.sh --ros-distro ${{ matrix.ros_distro }} -- bash -c 'colcon build && colcon test && colcon test-result --all'

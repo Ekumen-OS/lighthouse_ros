@@ -29,7 +29,8 @@ find_package(rclcpp REQUIRED)
 find_package(lighthouse_deck_msgs REQUIRED)
 find_package(lighthouse_deck_utils REQUIRED)
 find_package(lighthouse_geometry_utils REQUIRED)
-find_package(lighthouse_station_mapper_msgs REQUIRED)
+set(MAPPER_MSGS lighthouse_station_mapper_msgs)
+find_package(${MAPPER_MSGS} REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(visualization_msgs REQUIRED)
 
@@ -45,8 +46,8 @@ fetchcontent_makeavailable(ftxui)
 
 find_package(Sophus REQUIRED)
 
-# Shared rendering library
-add_library(mapper_ui_lib
+# Rendering library
+add_library(mapper_ui_lib STATIC
   src/command_queue.cpp
   src/mapper_screen_renderer.cpp
 )
@@ -61,10 +62,7 @@ target_link_libraries(mapper_ui_lib PUBLIC
   ftxui::dom
   ftxui::component
   Sophus::Sophus
-)
-
-ament_target_dependencies(mapper_ui_lib PUBLIC
-  lighthouse_geometry_utils
+  lighthouse_geometry_utils::lighthouse_geometry_utils
 )
 
 # mapper_ui executable (ROS 2 node)
@@ -76,17 +74,14 @@ add_executable(mapper_ui
 target_link_libraries(mapper_ui
   mapper_ui_lib
   Sophus::Sophus
-)
-
-ament_target_dependencies(mapper_ui
-  rclcpp
-  geometry_msgs
-  lighthouse_deck_msgs
-  lighthouse_deck_utils
-  lighthouse_geometry_utils
-  lighthouse_station_mapper_msgs
-  tf2_ros
-  visualization_msgs
+  rclcpp::rclcpp
+  geometry_msgs::geometry_msgs__rosidl_typesupport_cpp
+  lighthouse_deck_msgs::lighthouse_deck_msgs__rosidl_typesupport_cpp
+  lighthouse_deck_utils::lighthouse_deck_utils
+  lighthouse_geometry_utils::lighthouse_geometry_utils
+  ${MAPPER_MSGS}::${MAPPER_MSGS}__rosidl_typesupport_cpp
+  tf2_ros::tf2_ros
+  visualization_msgs::visualization_msgs__rosidl_typesupport_cpp
 )
 
 install(TARGETS mapper_ui

@@ -94,8 +94,9 @@ LighthouseDeckDriverNode::LighthouseDeckDriverNode(
   logger_adapter_ = std::make_shared<ROS2LoggerAdapter>(get_logger());
 
   auto bearing_callback =
-    [this](const lighthouse_protocol_decoder::SweepBlockBearings
-      & sensor_bearings) {this->bearingCallback(sensor_bearings);};
+    [this](const lighthouse_protocol_decoder::SweepBlockBearings & sensor_bearings) {
+      this->bearingCallback(sensor_bearings);
+    };
 
   protocol_decoder_ =
     std::make_unique<lighthouse_protocol_decoder::LighthouseProtocolDecoder>(

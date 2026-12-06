@@ -29,7 +29,8 @@ find_package(rclcpp REQUIRED)
 find_package(lighthouse_deck_msgs REQUIRED)
 find_package(lighthouse_deck_utils REQUIRED)
 find_package(lighthouse_geometry_utils REQUIRED)
-find_package(lighthouse_station_mapper_msgs REQUIRED)
+set(MAPPER_MSGS lighthouse_station_mapper_msgs)
+find_package(${MAPPER_MSGS} REQUIRED)
 find_package(Sophus REQUIRED)
 
 # lighthouse_localization executable (ROS 2 node)
@@ -45,15 +46,12 @@ target_include_directories(lighthouse_localization PUBLIC
 
 target_link_libraries(lighthouse_localization
   Sophus::Sophus
-)
-
-ament_target_dependencies(lighthouse_localization
-  rclcpp
-  geometry_msgs
-  lighthouse_deck_msgs
-  lighthouse_deck_utils
-  lighthouse_geometry_utils
-  lighthouse_station_mapper_msgs
+  rclcpp::rclcpp
+  geometry_msgs::geometry_msgs__rosidl_typesupport_cpp
+  lighthouse_deck_msgs::lighthouse_deck_msgs__rosidl_typesupport_cpp
+  lighthouse_deck_utils::lighthouse_deck_utils
+  lighthouse_geometry_utils::lighthouse_geometry_utils
+  ${MAPPER_MSGS}::${MAPPER_MSGS}__rosidl_typesupport_cpp
 )
 
 install(TARGETS lighthouse_localization

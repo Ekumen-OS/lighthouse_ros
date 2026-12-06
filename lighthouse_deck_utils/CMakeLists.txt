@@ -46,11 +46,8 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 target_link_libraries(${PROJECT_NAME} PUBLIC
   pthread
   Sophus::Sophus
-)
-
-ament_target_dependencies(${PROJECT_NAME} PUBLIC
-  rclcpp
-  lighthouse_geometry_utils
+  rclcpp::rclcpp
+  lighthouse_geometry_utils::lighthouse_geometry_utils
 )
 
 # Install
@@ -79,6 +76,7 @@ endif()
 
 ament_export_include_directories(include)
 ament_export_libraries(${PROJECT_NAME})
+ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
 ament_export_dependencies(
   asio_cmake_module
   ASIO

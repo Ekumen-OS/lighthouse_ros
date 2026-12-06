@@ -89,7 +89,7 @@ std::tuple<Sophus::SE3d, AutoCovDiagonal> DeckPoseOptimization::solve(
 
   ceres::Problem problem;
 
-  ceres::LocalParameterization * se3_parameterization =
+  SE3Parameterization * se3_parameterization =
     createSE3Parameterization();
 
   // Add deck pose parameter block

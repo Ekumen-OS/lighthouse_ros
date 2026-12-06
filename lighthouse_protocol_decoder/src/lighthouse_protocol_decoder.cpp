@@ -14,6 +14,7 @@
 
 #include "lighthouse_protocol_decoder/lighthouse_protocol_decoder.hpp"
 
+#include <algorithm>
 #include <iomanip>
 #include <sstream>
 

@@ -1,8 +1,11 @@
 services:
   lighthouse_ros-dev:
+    image: lighthouse-ros-dev:${ROS_DISTRO:-jazzy}
     build:
       context: ..
       dockerfile: docker/Dockerfile
+      args:
+        ROS_DISTRO: ${ROS_DISTRO:-jazzy}
     container_name: lighthouse_ros-dev
     environment:
       - DISPLAY
@@ -23,3 +26,4 @@ services:
     network_mode: host
 volumes:
   lighthouse_ros_persistence:
+    name: lighthouse_ros_persistence_${ROS_DISTRO:-jazzy}

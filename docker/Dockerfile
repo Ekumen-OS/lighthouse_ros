@@ -1,4 +1,6 @@
-FROM ros:humble-ros-base-jammy AS cacher
+ARG ROS_DISTRO=jazzy
+
+FROM ros:${ROS_DISTRO}-ros-base AS cacher
 
 WORKDIR /ws/src
 
@@ -10,7 +12,7 @@ RUN mkdir -p /tmp/ws/src \
  && find ./ -name "COLCON_IGNORE" -print0 | xargs -0 cp --parents -t /tmp/ws/src \
  || true
 
-FROM ros:humble-ros-base-jammy AS main_development_image
+FROM ros:${ROS_DISTRO}-ros-base AS main_development_image
 
 ARG USER=developer
 ARG GROUP=developer
@@ -26,14 +28,19 @@ RUN apt-get update \
     gdb \
     git \
     python3-pip \
+    python3-venv \
     mc \
     socat \
     tmux \
  && rm -rf /var/lib/apt/lists/*
 
-RUN pip install --no-cache-dir pre-commit==2.20.0 spatialmath-python==1.1.9
+RUN python3 -m venv --system-site-packages /opt/venv \
+ && /opt/venv/bin/pip install --no-cache-dir pre-commit==2.20.0 spatialmath-python==1.1.9
 
-RUN addgroup --gid 1000 $GROUP \
+ENV PATH="/opt/venv/bin:$PATH"
+
+RUN if getent passwd 1000 | grep -q '^ubuntu:'; then userdel -r ubuntu; fi \
+ && addgroup --gid 1000 $GROUP \
  && adduser --uid 1000 --ingroup $GROUP --home /home/$USER --shell /bin/sh --disabled-password --gecos "" $USER \
  && adduser $USER sudo \
  && adduser $USER dialout \
@@ -60,7 +67,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # DL3004: sudo needed since we're running as non-root user
 # hadolint ignore=DL3004
 RUN sudo apt-get update \
- && . /opt/ros/humble/setup.sh \
+ && . /opt/ros/$ROS_DISTRO/setup.sh \
  && rosdep update \
  && rosdep install -i -y --from-path "$USER_WS/src" \
  && sudo rm -rf /var/lib/apt/lists/* \

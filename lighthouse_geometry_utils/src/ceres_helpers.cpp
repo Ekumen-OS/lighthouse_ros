@@ -19,14 +19,18 @@
 namespace lighthouse_geometry_utils
 {
 
-ceres::LocalParameterization * createSE3Parameterization()
+SE3Parameterization * createSE3Parameterization()
 {
   // Sophus SE3 stores data as [qx, qy, qz, qw, tx, ty, tz] (Eigen quaternion
-  // ordering). EigenQuaternionParameterization handles the [x, y, z, w] layout,
-  // unlike QuaternionParameterization which expects [w, x, y, z].
+  // ordering), so use Ceres' Eigen quaternion layout.
+#if CERES_VERSION_MAJOR > 2 || (CERES_VERSION_MAJOR == 2 && CERES_VERSION_MINOR >= 1)
+  return new ceres::ProductManifold<
+    ceres::EigenQuaternionManifold, ceres::EuclideanManifold<3>>();
+#else
   return new ceres::ProductParameterization(
     new ceres::EigenQuaternionParameterization(),
     new ceres::IdentityParameterization(3));
+#endif
 }
 
 }  // namespace lighthouse_geometry_utils

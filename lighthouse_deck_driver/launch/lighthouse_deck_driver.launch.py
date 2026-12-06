@@ -14,38 +14,38 @@
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch_ros.actions import Node
 from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
 
 
 def generate_launch_description():
     device_arg, device_conf = (
         DeclareLaunchArgument(
-            "device",
-            description="Serial device to connect to",
+            'device',
+            description='Serial device to connect to',
         ),
-        LaunchConfiguration("device"),
+        LaunchConfiguration('device'),
     )
 
     baudrate_arg, baudrate_conf = (
         DeclareLaunchArgument(
-            "baudrate",
-            default_value="230400",
-            description="Baudrate to use for the serial connection",
+            'baudrate',
+            default_value='230400',
+            description='Baudrate to use for the serial connection',
         ),
-        LaunchConfiguration("baudrate"),
+        LaunchConfiguration('baudrate'),
     )
 
     lighthouse_ros_node = Node(
-        package="lighthouse_deck_driver",
-        namespace="",
-        output="screen",
-        executable="lighthouse_deck_driver",
-        arguments=["--ros-args", "--log-level", "INFO"],
+        package='lighthouse_deck_driver',
+        namespace='',
+        output='screen',
+        executable='lighthouse_deck_driver',
+        arguments=['--ros-args', '--log-level', 'INFO'],
         parameters=[
             {
-                "device": device_conf,
-                "baudrate": baudrate_conf,
+                'device': device_conf,
+                'baudrate': baudrate_conf,
             }
         ],
     )
